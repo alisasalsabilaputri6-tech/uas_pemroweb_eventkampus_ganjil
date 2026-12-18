@@ -9,7 +9,7 @@ Website informasi kegiatan dan event kampus untuk mempermudah mahasiswa melihat 
 - **Tema Proyek:** Website Informasi Kegiatan dan Event Kampus
 - **Mata Kuliah:** Pemrograman Web 1 (Semester 5)
 - **Program Studi:** Sistem Informasi, Universitas Pamulang — Kampus Serang
-
+- **Link video:** https://drive.google.com/file/d/1WxBU3dGy9oyjyvlFQdymf5YyBcnnzdJ6/view?usp=drive_link
 ## Tujuan Pengembangan
 Membangun website yang responsif dan interaktif untuk menyajikan informasi seminar, workshop, dan kompetisi mahasiswa dalam satu halaman, sekaligus menerapkan materi Pemrograman Web 1 (HTML semantik, CSS responsif, JavaScript, DOM, Event Handling, jQuery, dan AJAX JSON).
 
