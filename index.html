@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventKampus — Informasi Kegiatan & Event Kampus</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon">EK</span>
+        <div>
+          <strong class="brand-title">EventKampus</strong>
+          <small class="brand-sub">Portal Kegiatan Mahasiswa • UNPAM</small>
+        </div>
+      </a>
+
+      <button type="button" id="btnNavToggle" class="nav-toggle" aria-label="Buka menu">☰</button>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#alat">Alat (JSON)</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a href="#peserta">Data Peserta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero / Beranda -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Tahun Akademik 2026/2027</span>
+          <h1>Informasi Kegiatan &amp; Event Kampus dalam Satu Tempat</h1>
+          <p class="hero-desc">
+            Cek jadwal seminar, workshop, kompetisi mahasiswa, ketersediaan alat pendukung,
+            serta daftar langsung secara cepat dan terdata.
+          </p>
+
+          <div class="btn-group">
+            <a href="#pendaftaran" class="btn btn-primary">Daftar Event</a>
+            <button type="button" id="btnTogglePenyelenggara" class="btn btn-outline">
+              Info Penyelenggara
+            </button>
+          </div>
+
+          <div id="panelPenyelenggara" class="info-box hidden">
+            <p><strong>Penyelenggara:</strong> BEM &amp; HIMA Sistem Informasi</p>
+            <p><strong>Lokasi:</strong> Auditorium, Lab Komputer &amp; Student Center</p>
+            <p><strong>Kontak:</strong> eventkampus@unpam-serang.ac.id</p>
+          </div>
+        </div>
+
+        <aside class="highlight-card">
+          <span class="badge-light">EVENT UNGGULAN</span>
+          <h2>Campus Tech &amp; Career Fest</h2>
+          <p>Seminar • Workshop Praktik • Kompetisi Inovasi</p>
+          <div class="highlight-meta">
+            <p>23 Desember 2026 | 09.00 – 15.00 WIB</p>
+            <p>Auditorium Utama • HIMA Sistem Informasi</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Agenda Aktif</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statAlat">0</span>
+          <span class="stat-label">Jenis Alat JSON</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statPendaftar">0</span>
+          <span class="stat-label">Peserta Terdaftar</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value status-open">Dibuka</span>
+          <span class="stat-label">Status Pendaftaran</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Agenda Event -->
+    <section id="agenda" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Agenda Kegiatan Kampus</h2>
+            <p class="muted">Filter kategori atau ketik kata kunci untuk mencari event.</p>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter Kategori">
+            <button type="button" class="tab-btn active" data-filter="Semua">Semua</button>
+            <button type="button" class="tab-btn" data-filter="Workshop">Workshop</button>
+            <button type="button" class="tab-btn" data-filter="Seminar">Seminar</button>
+            <button type="button" class="tab-btn" data-filter="Kompetisi">Kompetisi</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="cariAgenda" placeholder="Cari judul, lokasi, atau penyelenggara..." />
+          <button type="button" id="btnResetCari" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+
+        <div id="daftarAgenda" class="card-grid">
+          <article class="event-card" data-kategori="Workshop">
+            <div class="card-top">
+              <span class="badge">Workshop</span>
+              <span class="quota-tag">Kuota: 60</span>
+            </div>
+            <h3>Workshop Pengembangan Web &amp; UI Responsif</h3>
+            <p class="meta">20 Desember 2026 | 13.00 – 16.00 WIB</p>
+            <p class="meta">Lab Komputer Lt. 2 • HIMA Sistem Informasi</p>
+            <p class="desc">Praktik membangun halaman web responsif, validasi form, dan interaksi jQuery.</p>
+            <button type="button" class="btn-link btn-detail"
+              data-judul="Workshop Pengembangan Web & UI Responsif"
+              data-kategori="Workshop"
+              data-tanggal="20 Desember 2026 (13.00 – 16.00 WIB)"
+              data-lokasi="Lab Komputer Lt. 2"
+              data-penyelenggara="HIMA Sistem Informasi"
+              data-fasilitas="E-Sertifikat, Modul Praktik, dan Snack"
+              data-deskripsi="Peserta mempraktikkan pembuatan tampilan responsif menggunakan HTML5, CSS Grid/Flexbox, validasi JavaScript, dan efek jQuery.">
+              Lihat Detail Acara →
+            </button>
+          </article>
+
+          <article class="event-card" data-kategori="Seminar">
+            <div class="card-top">
+              <span class="badge">Seminar</span>
+              <span class="quota-tag">Kuota: 120</span>
+            </div>
+            <h3>Seminar Persiapan Magang &amp; Karier TI</h3>
+            <p class="meta">22 Desember 2026 | 09.00 – 12.00 WIB</p>
+            <p class="meta">Aula Serbaguna • Career Center Kampus</p>
+            <p class="desc">Strategi menyusun portofolio GitHub, CV, dan tips wawancara teknis.</p>
+            <button type="button" class="btn-link btn-detail"
+              data-judul="Seminar Persiapan Magang & Karier TI"
+              data-kategori="Seminar"
+              data-tanggal="22 Desember 2026 (09.00 – 12.00 WIB)"
+              data-lokasi="Aula Serbaguna"
+              data-penyelenggara="Career Center Kampus"
+              data-fasilitas="E-Sertifikat, Template CV, dan Sesi Q&A"
+              data-deskripsi="Seminar bersama praktisi industri mengenai kesiapan mahasiswa menghadapi program magang dan dunia kerja TI.">
+              Lihat Detail Acara →
+            </button>
+          </article>
+
+          <article class="event-card" data-kategori="Kompetisi">
+            <div class="card-top">
+              <span class="badge">Kompetisi</span>
+              <span class="quota-tag">Kuota: 30 Tim</span>
+            </div>
+            <h3>Lomba Inovasi Aplikasi &amp; Desain Kampus</h3>
+            <p class="meta">27 Desember 2026 | 08.30 – 15.30 WIB</p>
+            <p class="meta">Gedung Student Center • BEM FIK</p>
+            <p class="desc">Kompetisi gagasan dan prototipe solusi digital untuk kebutuhan kampus.</p>
+            <button type="button" class="btn-link btn-detail"
+              data-judul="Lomba Inovasi Aplikasi & Desain Kampus"
+              data-kategori="Kompetisi"
+              data-tanggal="27 Desember 2026 (08.30 – 15.30 WIB)"
+              data-lokasi="Gedung Student Center"
+              data-penyelenggara="BEM Fakultas Ilmu Komputer"
+              data-fasilitas="Piala, Sertifikat Juara, dan Uang Pembinaan"
+              data-deskripsi="Setiap tim terdiri dari 2–3 mahasiswa yang mempresentasikan purwarupa antarmuka atau aplikasi di hadapan dewan juri.">
+              Lihat Detail Acara →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Alat Pendukung (AJAX alat.json) -->
+    <section id="alat" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Alat Pendukung Event (AJAX &amp; JSON)</h2>
+            <p class="muted" id="metaAlat">Data diambil dari <code>alat.json</code> tanpa memuat ulang halaman.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btnMuatAlat" class="btn btn-primary btn-sm">Muat Alat (JSON)</button>
+            <button type="button" id="btnBersihkanAlat" class="btn btn-outline btn-sm">Bersihkan</button>
+          </div>
+        </div>
+
+        <div id="pesanAjax" class="alert hidden" role="status"></div>
+        <div id="containerAlat" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Formulir Pendaftaran -->
+    <section id="pendaftaran" class="section">
+      <div class="container form-layout">
+        <div>
+          <h2>Formulir Pendaftaran Peserta</h2>
+          <p class="muted">Kolom bertanda <span class="req">*</span> wajib diisi. Data tersimpan di browser (<code>localStorage</code>).</p>
+          <ul class="checklist">
+            <li>Nama lengkap minimal 3 karakter.</li>
+            <li>Email harus berformat valid.</li>
+            <li>Nomor telepon 10–14 digit angka.</li>
+            <li>Pilihan event dan tanggal wajib dipilih.</li>
+          </ul>
+        </div>
+
+        <form id="formPendaftaran" class="form-card" novalidate>
+          <div id="notifikasiForm" class="alert hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label for="namaPeserta">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="namaPeserta" placeholder="Contoh: Alisa Salsabila Putri" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="emailPeserta">Email Aktif <span class="req">*</span></label>
+              <input type="email" id="emailPeserta" placeholder="nama@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="teleponPeserta">Nomor Telepon <span class="req">*</span></label>
+              <input type="tel" id="teleponPeserta" placeholder="081234567890" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDipilih">Pilihan Event <span class="req">*</span></label>
+              <select id="eventDipilih">
+                <option value="">-- Pilih Event --</option>
+                <option value="Workshop Pengembangan Web & UI Responsif">Workshop Pengembangan Web &amp; UI Responsif</option>
+                <option value="Seminar Persiapan Magang & Karier TI">Seminar Persiapan Magang &amp; Karier TI</option>
+                <option value="Lomba Inovasi Aplikasi & Desain Kampus">Lomba Inovasi Aplikasi &amp; Desain Kampus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tanggalKehadiran">Tanggal Kehadiran <span class="req">*</span></label>
+              <input type="date" id="tanggalKehadiran" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="keteranganTambahan">Keterangan Tambahan</label>
+            <textarea id="keteranganTambahan" rows="3" placeholder="Opsional: NIM, kelas, atau kebutuhan alat..."></textarea>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Simpan Pendaftaran</button>
+            <button type="reset" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. Tabel Data Peserta -->
+    <section id="peserta" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Daftar Peserta Terdaftar</h2>
+            <p class="muted">Menampilkan <strong id="totalPeserta">0</strong> data peserta.</p>
+          </div>
+          <button type="button" id="btnHapusSemua" class="btn btn-danger btn-sm">Hapus Semua</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>Email</th>
+                <th>Telepon</th>
+                <th>Event</th>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPeserta"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Event -->
+  <div id="modalDetail" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalKategori" class="badge">Kategori</span>
+        <button type="button" id="btnTutupModal" class="modal-close" aria-label="Tutup">&times;</button>
+      </div>
+      <h3 id="modalJudul">Judul Event</h3>
+      <p><strong>Waktu:</strong> <span id="modalTanggal"></span></p>
+      <p><strong>Lokasi:</strong> <span id="modalLokasi"></span></p>
+      <p><strong>Penyelenggara:</strong> <span id="modalPenyelenggara"></span></p>
+      <p><strong>Fasilitas:</strong> <span id="modalFasilitas"></span></p>
+      <hr />
+      <p id="modalDeskripsi"></p>
+      <div class="btn-group" style="margin-top: 1rem;">
+        <button type="button" id="btnPilihDariModal" class="btn btn-primary btn-sm">Daftar Event Ini</button>
+        <button type="button" id="btnTutupModalBawah" class="btn btn-outline btn-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <p>&copy; 2026 EventKampus — UAS Pemrograman Web 1</p>
+      <p>Alisa Salsabila Putri (241091700264) • Sistem Informasi UNPAM</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

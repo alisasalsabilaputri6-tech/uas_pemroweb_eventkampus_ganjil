@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "sumber": "Unit Sarana & Kemahasiswaan UNPAM Serang",
+    "periode": "Semester Ganjil 2026/2027"
+  },
+  "alat": [
+    {
+      "id": "ALT-01",
+      "nama": "Proyektor & Layar Presentasi",
+      "kategori": "Multimedia",
+      "jumlah": 4,
+      "lokasi": "Auditorium Utama",
+      "status": "Tersedia"
+    },
+    {
+      "id": "ALT-02",
+      "nama": "Sound System & Wireless Mic",
+      "kategori": "Audio",
+      "jumlah": 6,
+      "lokasi": "Gedung Student Center",
+      "status": "Tersedia"
+    },
+    {
+      "id": "ALT-03",
+      "nama": "Kamera Dokumentasi & Tripod",
+      "kategori": "Dokumentasi",
+      "jumlah": 3,
+      "lokasi": "Lab Komputer Lt. 2",
+      "status": "Terpakai Sebagian"
+    },
+    {
+      "id": "ALT-04",
+      "nama": "Meja Registrasi & Standing Banner",
+      "kategori": "Perlengkapan",
+      "jumlah": 8,
+      "lokasi": "Lobby Kampus",
+      "status": "Tersedia"
+    }
+  ]
+}
